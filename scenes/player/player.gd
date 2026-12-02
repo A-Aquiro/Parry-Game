@@ -2,17 +2,19 @@ extends CharacterBody2D
 
 const SPEED = 175.0
 const JUMP_VELOCITY = -350.0
+
+# player stats
 @export var max_health_points := 20
 @export var attack_damage := 25
-
 @export var knockback := 100
 @export var knockback_lift := 50
 
+# animations 
 @onready var player_anim := $PlayerAnimations
 @onready var sword_anim := $Sword/SwordAnimations
-
 @onready var player_sword := $Sword
 
+# other
 var current_state = player_states.MOVE
 enum player_states {MOVE, PREATTACK, ATTACKING, TRANSITION, DEAD}
 var knockback_time := 0.0
@@ -23,7 +25,16 @@ var spawn : Vector2
 var health_points := 20;
 var can_parry_jump := true
 var next_wall_jump_direction = Vector2.ZERO
-var max_draw_length = 3.0
+
+# attacking
+var air_slash_used := false
+var max_draw_length := 200.0
+var min_draw_length := 30.0
+var slash_origin := Vector2.ZERO
+var slash_curve := Curve2D.new()
+var slash_distance := 0.0
+var slash_time := 0.0
+var slash_targets : Array[Node] = []
 
 func _ready():
 	sword_offset = player_sword.position
@@ -81,64 +92,46 @@ func _physics_process(delta: float) -> void:
 	parry_jump()
 	
 
-func set_current_attack(direction: String) -> void:
-	if current_state == player_states.DEAD or current_state == player_states.ATTACKING:
+func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
+	if current_state != player_states.PREATTACK:
 		return
 		
-	var directions := {
-		"up": Vector2.UP,
-		"down": Vector2.DOWN,
-		"left": Vector2.LEFT,
-		"right": Vector2.RIGHT
-	}
+	slash_origin = global_position
+	slash_curve = Curve2D.new()
+	slash_curve.bake_interval = 4.0
+	slash_curve.add_point(Vector2.ZERO)
 	
-	if not directions.has(direction):
+	for point in stroke:
+		var offset = point - slash_origin
+		var last = slash_curve.get_point_position(slash_curve.point_count - 1)
+		if offset.distance_to(last) >= 2.0:
+			slash_curve.add_point(offset)
+	
+	var slash_gap = (stroke[0] - slash_origin).length()
+	var slash_length = minf(slash_curve.get_baked_length(), max_draw_length)
+	
+	if slash_length - slash_gap < min_draw_length:
+		current_state = player_states.MOVE
 		return
 	
-	attack_animation_id += 1
-	var current_id = attack_animation_id
+	if not is_on_floor():
+		air_slash_used = true
 	
+	slash_distance = 0.0
+	slash_time = 0.0
+	slash_targets.clear()
+	velocity = Vector2.ZERO
 	current_state = player_states.ATTACKING
-	sword_anim.show()
 	
-	var sword_direction = direction
+	if direction == "left":
+		facing_direction = Vector2.LEFT
+	elif direction == "right":
+		facing_direction = Vector2.RIGHT
 	
-	if facing_direction == Vector2.LEFT:
-		if direction == "left":
-			sword_direction = "right"
-		elif direction == "right":
-			sword_direction = "left"
-	
-	sword_anim.play(sword_direction)
-	Sounds.play_SFX("slash", 1)
-	
+	player_anim.flip_f = false
+	player_anim.play("slash_" + direction)
 	update_sword_position()
 	
-	await get_tree().physics_frame
-	
-	for area in player_sword.get_overlapping_areas():
-		
-		if area.is_in_group("enemy_swords"):
-			var enemy = area.get_parent()
-			enemy.receive_parry(direction, self)
-			
-			parry_jump()
-			break
-			
-	for body in player_sword.get_overlapping_bodies():
-		if body.is_in_group("enemies"):
-			body.receive_player_attack(attack_damage)
-			
-			if direction == "down" and not is_on_floor():
-				velocity.y = JUMP_VELOCITY * 0.5
-				
-	
-	if current_id == attack_animation_id:
-		current_state = player_states.ATTACKING
-		update_sword_position()
-		update_player_anim()
-	
-	current_state = player_states.MOVE
 
 func take_damage(enemy_position: Vector2, damage: int):
 	var direction = global_position - enemy_position
