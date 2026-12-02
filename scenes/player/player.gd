@@ -128,10 +128,21 @@ func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 	elif direction == "right":
 		facing_direction = Vector2.RIGHT
 	
-	player_anim.flip_f = false
+	player_anim.flip_h = false
 	player_anim.play("slash_" + direction)
 	update_sword_position()
 	
+	sword_anim.flip_v = direction == "up"
+	if direction == "up":
+		sword_anim.play("down")
+	else:
+		sword_anim.play(direction)
+	
+	sword_anim.show()
+	player_sword.show()
+	player_sword.monitoring = true
+	
+	Sounds.play_SFX("slash", 1)
 
 func take_damage(enemy_position: Vector2, damage: int):
 	var direction = global_position - enemy_position
