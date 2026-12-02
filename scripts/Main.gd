@@ -7,6 +7,7 @@ extends Node2D
 @onready var camera = $Camera2D
 @onready var room_container = $RoomContainer
 @onready var fade = $CanvasLayer/ColorRect
+@onready var draw_timer = $Attack/Timer
 
 var current_room: Node2D
 var is_changing_room := false

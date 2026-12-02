@@ -2,44 +2,93 @@ extends Node2D
 
 var line_position: PackedVector2Array = [] 
 var currently_drawing: bool = false
+var line_length := 0.0
+
 @onready var player := $"../Player"
 @onready var line := $Line
+@onready var draw_timer := $Timer
 
 signal drawing_done(direction: String)
+
+func _process(delta: float) -> void:
+	if currently_drawing and player.current_state != player.player_states.PREATTACK:
+		end_draw()
 
 func _unhandled_input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			if event.pressed:
-				currently_drawing = true;
-				player.current_state = player.player_states.ATTACKING
-				line_position.clear();
-				line_position.append(get_local_mouse_position())
-				queue_redraw();
-			
-			else:
-				if currently_drawing:
-					line_position.append(get_local_mouse_position());
-					currently_drawing = false;
-					player.current_state = player.player_states.MOVE
-					line.hide();
-					
-					var direction = attack_direction();
-					
-					if direction == "invalid":
-						print("invalid attack");
-						queue_redraw()
-						return
-					
-					print("attack: ", direction)
-					
-					player.set_current_attack(direction)
-					queue_redraw()
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					start_draw()
+				elif currently_drawing:
+					finish_draw()
 
 	elif event is InputEventMouseMotion and currently_drawing:
-		line_position.append(get_local_mouse_position());
-		queue_redraw();
+		record_stroke(get_global_mouse_position())
+
+func start_draw():
+	if not player.drawing():
+		return
+	
+	currently_drawing = true
+	
+	line_position.clear()
+	line_position.append(get_global_mouse_position())
+	line_length = 0.0
+	line.clear_points()
+	line.add_point(line.to_local(line_position[0]))
+	line.show()
+	draw_timer.start()
+	
+
+func finish_draw():
+	if not currently_drawing:
+		return
+	
+	currently_drawing = false
+	draw_timer.stop()
+	line.clear_points()
+	line.hide()
+	
+	var direction := attack_direction()
+	
+	if direction == "invalid":
+		player.end_draw()
+		return
+	
+	player.set_current_attack(direction, line_position)
+	line_position.clear()
+	line_length = 0.0
+
+func end_draw():
+	currently_drawing = false
+	draw_timer.stop()
+	line_position.clear()
+	line_length = 0.0
+	line.clear_points()
+	line.hide()
+	player.end_draw()
+
+func record_stroke(mouse_position: Vector2):
+	var last := line_position[line_position.size() -1]
+	var distance := mouse_position.distance_to(last)
+	
+	if distance < 3.0: # max length of line
+		return
+	
+	var left: float = player.max_draw_length - (player.global_position.distance_to(line_position[0]) + line_length)
+	
+	if distance >= left:
+		
+		if left > 0.0:
+			line_position.append(last + (mouse_position - last).normalized() * left)
+		finish_draw()
+		return
+	
+	line_length += distance
+	line_position.append(mouse_position)
+	line.add_point(line.to_local(mouse_position))
 
 func _draw() -> void:
 	if currently_drawing == false:

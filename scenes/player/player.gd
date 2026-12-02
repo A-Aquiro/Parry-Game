@@ -23,6 +23,7 @@ var spawn : Vector2
 var health_points := 20;
 var can_parry_jump := true
 var next_wall_jump_direction = Vector2.ZERO
+var max_draw_length = 3.0
 
 func _ready():
 	sword_offset = player_sword.position
