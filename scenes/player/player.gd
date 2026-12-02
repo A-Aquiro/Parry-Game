@@ -189,3 +189,14 @@ func parry_jump():
 		can_parry_jump = true
 
 		next_wall_jump_direction = facing_direction * -1
+
+func drawing() -> bool:
+	if current_state != player_states.MOVE or not is_on_floor():
+		return false
+	
+	current_state = player_states.PREATTACK
+	return true
+
+func end_draw():
+	if current_state == player_states.PREATTACK:
+		current_state = player_states.MOVE
