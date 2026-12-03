@@ -26,7 +26,7 @@ var facing_direction := Vector2.RIGHT
 var sword_offset: Vector2
 
 # attacking
-var slash_move_speed = 2000
+var slash_move_speed = 1500
 var air_slash_used := false
 var max_draw_length := 200.0
 var min_draw_length := 30.0
@@ -59,7 +59,9 @@ func _physics_process(delta: float) -> void:
 		facing_direction = Vector2.RIGHT
 		return
 	
-	#if current_state == player_states.ATTACKING:
+	if current_state == player_states.ATTACKING:
+		follow_slash(delta)
+		return
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta;
@@ -109,10 +111,10 @@ func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 		if offset.distance_to(last) >= 2.0:
 			slash_curve.add_point(offset)
 	
-	var slash_slash_gap = (stroke[0] - slash_origin).length()
-	var slash_length = minf(slash_curve.get_baked_length(), max_draw_length)
+	slash_gap = (stroke[0] - slash_origin).length()
+	slash_length = minf(slash_curve.get_baked_length(), max_draw_length)
 	
-	if slash_length - slash_slash_gap < min_draw_length:
+	if slash_length - slash_gap < min_draw_length:
 		current_state = player_states.MOVE
 		return
 	
@@ -200,7 +202,6 @@ func follow_slash(delta: float):
 		var remaining_dist = slash_length - slash_distance
 		var accel = slash_time / 0.1 # 0.1 is accel time (how long to accelerate for)
 		var decel = remaining_dist / speed / delta 
-
 		var line := minf(accel, decel)
 		
 		speed = speed * clampf(line, 0.1, 1.0)
@@ -210,3 +211,32 @@ func follow_slash(delta: float):
 		next = slash_gap
 	slash_distance = minf(next, slash_length)
 	
+	var next_point = slash_origin + slash_curve.sample_baked(slash_distance)
+	var motion = next_point - global_position
+	var wall_blocking = false
+	var ending_speed = 180
+	
+	for i in range (3):
+		if motion.length_squared() < 0.0001:
+			break
+		
+		var collision = move_and_collide(motion)
+		if collision == null:
+			break
+		
+		var normal = collision.get_normal()
+		
+		
+		if abs(normal.x) > 0.5:
+			velocity.x = normal.x * ending_speed 
+			velocity.y = -ending_speed
+			wall_blocking = true
+			break
+			
+		motion = motion.slide(normal)
+	
+	if slash_distance >= slash_length:
+		var head = slash_curve.sample_baked(slash_length)
+		var tail = slash_curve.sample_baked(slash_length - 12)
+		velocity = (head - tail).normalized() * ending_speed
+		current_state = player_states.MOVE
