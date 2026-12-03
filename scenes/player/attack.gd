@@ -3,12 +3,18 @@ extends Node2D
 var line_position: PackedVector2Array = [] 
 var currently_drawing: bool = false
 var line_length := 0.0
+var draw_time := 1 # max time to draw in seconds
 
 @onready var player := $"../Player"
 @onready var line := $Line
 @onready var draw_timer := $Timer
 
 signal drawing_done(direction: String)
+
+func _ready() -> void:
+	line.hide()
+	draw_timer.wait_time = draw_time 
+	draw_timer.timeout.connect(finish_draw)
 
 func _process(delta: float) -> void:
 	if currently_drawing and player.current_state != player.player_states.PREATTACK:

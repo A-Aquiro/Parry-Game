@@ -14,15 +14,16 @@ const JUMP_VELOCITY = -350.0
 @onready var sword_anim := $Sword/SwordAnimations
 @onready var player_sword := $Sword
 
-# other
+
 var current_state = player_states.MOVE
 enum player_states {MOVE, PREATTACK, ATTACKING, TRANSITION, DEAD}
+
+var health_points := 20;
+var spawn : Vector2
 var knockback_time := 0.0
 var attack_animation_id := 0
 var facing_direction := Vector2.RIGHT
 var sword_offset: Vector2
-var spawn : Vector2
-var health_points := 20;
 var can_parry_jump := true
 var next_wall_jump_direction = Vector2.ZERO
 
@@ -52,11 +53,15 @@ func _physics_process(delta: float) -> void:
 		global_position = spawn
 		current_state = player_states.MOVE
 		health_points = max_health_points
-		current_state = player_states.MOVE
+		air_slash_used = false
+		facing_direction = Vector2.RIGHT
 		return
 	
+	#if current_state == player_states.ATTACKING:
+	
 	if is_on_floor():
-		next_wall_jump_direction = Vector2.ZERO
+		#next_wall_jump_direction = Vector2.ZERO
+		#can_parry_jump = true
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta;
@@ -177,7 +182,7 @@ func update_sword_position():
 	else:
 		player_sword.position = Vector2(-sword_offset.x, sword_offset.y)
 
-func parry_jump():
+func parry_jump(): 
 	if can_parry_jump == false:
 		return
 
