@@ -30,8 +30,11 @@ var slash_move_speed = 2000
 var air_slash_used := false
 var max_draw_length := 200.0
 var min_draw_length := 30.0
+
+var slash_gap := 0.0 # slash_gap between the player and the start of the slash
 var slash_origin := Vector2.ZERO
 var slash_curve := Curve2D.new()
+var slash_length := 0.0
 var slash_distance := 0.0
 var slash_time := 0.0
 var slash_targets : Array[Node] = []
@@ -106,10 +109,10 @@ func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 		if offset.distance_to(last) >= 2.0:
 			slash_curve.add_point(offset)
 	
-	var slash_gap = (stroke[0] - slash_origin).length()
+	var slash_slash_gap = (stroke[0] - slash_origin).length()
 	var slash_length = minf(slash_curve.get_baked_length(), max_draw_length)
 	
-	if slash_length - slash_gap < min_draw_length:
+	if slash_length - slash_slash_gap < min_draw_length:
 		current_state = player_states.MOVE
 		return
 	
@@ -188,5 +191,22 @@ func end_draw():
 		current_state = player_states.MOVE
 
 
-func follow_slash(positions: float):
+func follow_slash(delta: float):
 	var speed = slash_move_speed
+	
+	if slash_distance >= slash_gap: 
+		slash_time += delta
+		
+		var remaining_dist = slash_length - slash_distance
+		var accel = slash_time / 0.1 # 0.1 is accel time (how long to accelerate for)
+		var decel = remaining_dist / speed / delta 
+
+		var line := minf(accel, decel)
+		
+		speed = speed * clampf(line, 0.1, 1.0)
+	
+	var next = slash_distance + speed * delta
+	if slash_distance < slash_gap and next > slash_gap:
+		next = slash_gap
+	slash_distance = minf(next, slash_length)
+	
