@@ -6,6 +6,7 @@ const JUMP_VELOCITY = -350.0
 # player stats
 @export var max_health_points := 20
 @export var attack_damage := 25
+
 @export var knockback := 100
 @export var knockback_lift := 50
 
@@ -26,7 +27,7 @@ var facing_direction := Vector2.RIGHT
 var sword_offset: Vector2
 
 # attacking
-var slash_move_speed = 1500
+var slash_move_speed = 1000
 var air_slash_used := false
 var max_draw_length := 200.0
 var min_draw_length := 30.0
@@ -94,7 +95,7 @@ func _physics_process(delta: float) -> void:
 	if current_state != player_states.ATTACKING:
 		update_player_anim()
 	move_and_slide();
-	
+
 
 func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 	if current_state != player_states.PREATTACK:
@@ -126,7 +127,6 @@ func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 	slash_targets.clear()
 	velocity = Vector2.ZERO
 	current_state = player_states.ATTACKING
-	
 	if direction == "left":
 		facing_direction = Vector2.LEFT
 	elif direction == "right":
@@ -147,6 +147,7 @@ func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 	player_sword.monitoring = true
 	
 	Sounds.play_SFX("slash", 1)
+
 
 func take_damage(enemy_position: Vector2, damage: int):
 	var direction = global_position - enemy_position
@@ -182,7 +183,7 @@ func update_sword_position():
 		player_sword.position = Vector2(-sword_offset.x, sword_offset.y)
 
 func drawing() -> bool:
-	if current_state != player_states.MOVE or not is_on_floor():
+	if current_state != player_states.MOVE:
 		return false
 	
 	current_state = player_states.PREATTACK
@@ -192,9 +193,8 @@ func end_draw():
 	if current_state == player_states.PREATTACK:
 		current_state = player_states.MOVE
 
-
 func follow_slash(delta: float):
-	var speed = slash_move_speed
+	var speed = slash_move_speed 
 	
 	if slash_distance >= slash_gap: 
 		slash_time += delta
@@ -225,7 +225,6 @@ func follow_slash(delta: float):
 			break
 		
 		var normal = collision.get_normal()
-		
 		
 		if abs(normal.x) > 0.5:
 			velocity.x = normal.x * ending_speed 

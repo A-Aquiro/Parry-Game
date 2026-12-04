@@ -11,6 +11,8 @@ var draw_time := 1 # max time to draw in seconds
 
 signal drawing_done(direction: String)
 
+
+
 func _ready() -> void:
 	line.hide()
 	draw_timer.wait_time = draw_time 
@@ -97,10 +99,10 @@ func record_stroke(mouse_position: Vector2):
 	line.add_point(line.to_local(mouse_position))
 
 func _draw() -> void:
-	if currently_drawing == false:
-		line.hide()
-	if currently_drawing == true:
+	if currently_drawing:
 		line.show()
+	else:
+		line.hide()
 
 func attack_direction() -> String:
 

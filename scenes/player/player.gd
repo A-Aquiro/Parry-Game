@@ -60,8 +60,8 @@ func _physics_process(delta: float) -> void:
 	#if current_state == player_states.ATTACKING:
 	
 	if is_on_floor():
-		#next_wall_jump_direction = Vector2.ZERO
-		#can_parry_jump = true
+		next_wall_jump_direction = Vector2.ZERO
+		can_parry_jump = true
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta;

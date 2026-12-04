@@ -28,6 +28,7 @@ position = Vector2(-16, -9)
 script = ExtResource("4_jyhfs")
 
 [node name="Line" type="Line2D" parent="Attack"]
+visible = false
 position = Vector2(16, 9)
 width = 5.0
 width_curve = SubResource("Curve_tbgi4")
