@@ -53,11 +53,11 @@ func _physics_process(delta: float) -> void:
 		
 	if current_state == player_states.DEAD:
 		velocity = Vector2.ZERO
-		global_position = spawn
 		current_state = player_states.MOVE
 		health_points = max_health_points
 		air_slash_used = false
 		facing_direction = Vector2.RIGHT
+		global_position = spawn
 		return
 	
 	if current_state == player_states.ATTACKING:

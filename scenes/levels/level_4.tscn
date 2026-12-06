@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=4 uid="uid://civemgpa43qmm"]
+[gd_scene load_steps=12 format=4 uid="uid://civemgpa43qmm"]
 
 [ext_resource type="Texture2D" uid="uid://p0km7oktod0w" path="res://sprites/background/mainspritesheet.png" id="1_vmkp1"]
 [ext_resource type="Texture2D" uid="uid://bhpu0qk4g5v8k" path="res://sprites/background/housing.png" id="2_w6h2s"]
 [ext_resource type="Script" uid="uid://4msgah6qqk1e" path="res://scripts/Doorway.gd" id="3_ogj6a"]
 [ext_resource type="PackedScene" uid="uid://cnav6qfhs5qju" path="res://scenes/levels/caveParallax.tscn" id="4_ogj6a"]
+[ext_resource type="Texture2D" uid="uid://cyvxjpisskgxd" path="res://sprites/light.png" id="5_anwe6"]
 
 [sub_resource type="Gradient" id="Gradient_ogj6a"]
 offsets = PackedFloat32Array(0.22, 1)
@@ -594,3 +595,11 @@ shape = SubResource("RectangleShape2D_rej77")
 [node name="ParallaxLayer" parent="." instance=ExtResource("4_ogj6a")]
 scale = Vector2(0.8, 0.8)
 transform = Transform2D(0.8, 0, 0, 0.8, 0, 0)
+
+[node name="Node2D" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D8" type="PointLight2D" parent="Node2D"]
+position = Vector2(198, 2)
+scale = Vector2(0.103516, 0.103516)
+texture = ExtResource("5_anwe6")

@@ -1,14 +1,11 @@
-[gd_scene load_steps=13 format=4 uid="uid://dgtyu7lbpu1or"]
+[gd_scene load_steps=12 format=4 uid="uid://dgtyu7lbpu1or"]
 
 [ext_resource type="PackedScene" uid="uid://cnav6qfhs5qju" path="res://scenes/levels/caveParallax.tscn" id="1_oc4kc"]
-[ext_resource type="Script" uid="uid://blxjetoy1gt8t" path="res://scenes/levels/void.gd" id="2_qxy0u"]
+[ext_resource type="Script" uid="uid://uphbhu8pdxkv" path="res://scenes/levels/spikes.gd" id="3_sk5k4"]
 [ext_resource type="Script" uid="uid://4msgah6qqk1e" path="res://scripts/Doorway.gd" id="4_6761a"]
 [ext_resource type="PackedScene" uid="uid://ik6ygup3up0g" path="res://scenes/enemies/testEnemy/test_enemy.tscn" id="4_sk5k4"]
 [ext_resource type="Texture2D" uid="uid://p0km7oktod0w" path="res://sprites/background/mainspritesheet.png" id="4_x42e6"]
 [ext_resource type="Texture2D" uid="uid://cyvxjpisskgxd" path="res://sprites/light.png" id="5_6761a"]
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qxy0u"]
-distance = 34.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_excbq"]
 texture = ExtResource("4_x42e6")
@@ -242,13 +239,20 @@ texture = ExtResource("4_x42e6")
 18:9/0 = 0
 18:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 20:3/0 = 0
+20:3/0/custom_data_0 = true
 21:3/0 = 0
+21:3/0/custom_data_0 = true
 22:3/0 = 0
+22:3/0/custom_data_0 = true
 23:3/0 = 0
+23:3/0/custom_data_0 = true
 20:4/0 = 0
+20:4/0/custom_data_0 = true
 21:4/0 = 0
 22:4/0 = 0
+22:4/0/custom_data_0 = true
 23:4/0 = 0
+23:4/0/custom_data_0 = true
 21:6/0 = 0
 21:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.23746, -8, 8, -8, 8, -3.23746, -3.0576, -2.51802)
 21:7/0 = 0
@@ -290,6 +294,8 @@ texture = ExtResource("4_x42e6")
 
 [sub_resource type="TileSet" id="TileSet_sk5k4"]
 physics_layer_0/collision_layer = 2
+custom_data_layer_0/name = "spikes"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_excbq")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nsrm0"]
@@ -307,14 +313,6 @@ fill_from = Vector2(1, 0.762195)
 position = Vector2(-382, -206)
 
 [node name="ParallaxLayer" parent="." instance=ExtResource("1_oc4kc")]
-
-[node name="Void" type="Area2D" parent="."]
-collision_mask = 2
-script = ExtResource("2_qxy0u")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Void"]
-position = Vector2(661.5, 507)
-shape = SubResource("WorldBoundaryShape2D_qxy0u")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = 319.0
@@ -337,6 +335,7 @@ texture_filter = 1
 use_parent_material = true
 tile_map_data = PackedByteArray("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AAD///X/AAAdAAEAAAAAAPT/AAAeAAAAAAAAAPX/AAAeAAEAAAD+//T/AAAdAAIAAAD1//T/AAAdAAAAAAD1//X/AAAdAAEAAAD2//T/AAAeAAAAAAD2//X/AAAeAAEAAAAJAPv/AAAMAAAAAAAJAPz/AAAMAAEAAAAJAPr/AAAOAAAAAAAJAPn/AAAOAAAAAAAJAPj/AAAOAAAAAAD7//j/AAAOAAAAAAD7//f/AAAOAAAAAAD7//b/AAAWAAIAAAD7//X/AAAWAAEAAAD7//T/AAAWAAAAAAD7//n/AAAOAAAAAAD7//r/AAAOAAAAAAD7//v/AAAOAAAAAAD7//z/AAAMAAAAAAD7//3/AAAMAAEAAAD+//r/AAANAAAAAAD+//v/AAANAAEAAAD+//n/AAAOAAAAAAD+//j/AAAOAAAAAAD+//f/AAAOAAAAAAD+//b/AAAOAAAAAAD+//X/AAAOAAAAAAD8//T/AAAXAAAAAAD8//X/AAAXAAEAAAAJAPT/AAAOAAAAAAAJAPX/AAAOAAAAAAAJAPb/AAAOAAAAAAAJAPf/AAAOAAAAAAAHAPT/AAAWAAAAAAAHAPX/AAAWAAAAAAAHAPb/AAAWAAEAAAAHAPf/AAAWAAIAAAAIAPX/AAAXAAAAAAAIAPb/AAAXAAEAAAAIAPT/AAAXAAAAAAAVAPP/AAAWAAAAAAAVAPT/AAAWAAAAAAAVAPX/AAAWAAEAAAAVAPb/AAAWAAEAAAAVAPf/AAAWAAIAAAAWAPP/AAAWAAAAAAAWAPT/AAAWAAAAAAAWAPX/AAAWAAEAAAAWAPb/AAAWAAEAAAAWAPf/AAAWAAEAAAAWAPj/AAAWAAIAAAA=")
 tile_set = SubResource("TileSet_sk5k4")
+script = ExtResource("3_sk5k4")
 
 [node name="Ground" type="TileMapLayer" parent="Ground"]
 z_index = 1
@@ -370,30 +369,30 @@ scale = Vector2(0.2, 0.2)
 position = Vector2(897, 284)
 scale = Vector2(0.2, 0.2)
 
-[node name="Node2D" type="Node2D" parent="."]
+[node name="Lighting" type="Node2D" parent="."]
 metadata/_edit_lock_ = true
 
-[node name="PointLight2D4" type="PointLight2D" parent="Node2D"]
+[node name="PointLight2D4" type="PointLight2D" parent="Lighting"]
 position = Vector2(551, 241)
 scale = Vector2(0.103516, 0.103516)
 texture = ExtResource("5_6761a")
 
-[node name="PointLight2D3" type="PointLight2D" parent="Node2D"]
+[node name="PointLight2D3" type="PointLight2D" parent="Lighting"]
 position = Vector2(503, 274)
 scale = Vector2(0.147343, 0.147343)
 texture = ExtResource("5_6761a")
 
-[node name="PointLight2D5" type="PointLight2D" parent="Node2D"]
+[node name="PointLight2D5" type="PointLight2D" parent="Lighting"]
 position = Vector2(726, 256)
 scale = Vector2(0.135624, 0.135624)
 texture = ExtResource("5_6761a")
 
-[node name="PointLight2D6" type="PointLight2D" parent="Node2D"]
+[node name="PointLight2D6" type="PointLight2D" parent="Lighting"]
 position = Vector2(902, 258)
 scale = Vector2(0.116093, 0.116093)
 texture = ExtResource("5_6761a")
 
-[node name="PointLight2D7" type="PointLight2D" parent="Node2D"]
+[node name="PointLight2D7" type="PointLight2D" parent="Lighting"]
 position = Vector2(408, 366)
 scale = Vector2(0.103516, 0.103516)
 texture = ExtResource("5_6761a")

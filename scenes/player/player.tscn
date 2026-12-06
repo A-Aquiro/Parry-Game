@@ -51,7 +51,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_5gtgg")
 }],
-"loop": true,
+"loop": false,
 "name": &"death",
 "speed": 5.0
 }, {
@@ -286,7 +286,7 @@ texture_filter = 1
 position = Vector2(-1.5, -2.5)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g2els")
-animation = &"swordup"
+animation = &"death"
 
 [node name="Collisions" type="CollisionShape2D" parent="."]
 position = Vector2(-1.66664, 1.25)

@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var destination_room: PackedScene
+@export_file("*.tscn") var destination_room_path: String
 @export var spawn_path: NodePath = ^"PlayerSpawn"
 
 var activated := false
@@ -17,7 +17,7 @@ func _on_body_entered(body):
 		body.player_anim.play("idle")
 		
 		var main = get_tree().get_first_node_in_group("rooms")
-		main.call("change_room", destination_room, spawn_path, true);
+		main.call("change_room", load(destination_room_path), spawn_path, true)
 		
 
 func _process(delta: float) -> void:

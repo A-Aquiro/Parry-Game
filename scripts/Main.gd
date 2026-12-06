@@ -3,11 +3,11 @@ extends Node2D
 @export var starting_room: PackedScene
 @export var spawn_path: NodePath = ^"PlayerSpawn"
 
-@onready var player = $Player
-@onready var camera = $Camera2D
-@onready var room_container = $RoomContainer
-@onready var fade = $CanvasLayer/ColorRect
-@onready var draw_timer = $Attack/Timer
+@onready var player := $Player
+@onready var camera := $Camera2D
+@onready var room_container := $RoomContainer
+@onready var fade := $CanvasLayer/ColorRect
+@onready var draw_timer := $Attack/Timer
 
 var current_room: Node2D
 var is_changing_room := false
@@ -22,7 +22,7 @@ func _ready() -> void:
 	current_room = starting_room.instantiate()
 	room_container.add_child(current_room)
 	player.global_position = current_room.get_node_or_null(spawn_path).global_position
-	
+
 func change_room(room: PackedScene, spawn_path: NodePath, animate_camera:=true):
 	if is_changing_room || room == null:
 		return
