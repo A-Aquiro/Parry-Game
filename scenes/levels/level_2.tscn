@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://gp16jpfmieh5"]
+[gd_scene load_steps=14 format=4 uid="uid://gp16jpfmieh5"]
 
 [ext_resource type="Texture2D" uid="uid://p0km7oktod0w" path="res://sprites/background/mainspritesheet.png" id="1_j2425"]
 [ext_resource type="Texture2D" uid="uid://bhpu0qk4g5v8k" path="res://sprites/background/housing.png" id="2_fiq81"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bxl4xjymkpofa" path="res://sprites/parallax/layer1.png" id="5_l37oo"]
 [ext_resource type="Script" uid="uid://4msgah6qqk1e" path="res://scripts/Doorway.gd" id="5_qpwj6"]
 [ext_resource type="Texture2D" uid="uid://cyvxjpisskgxd" path="res://sprites/light.png" id="6_qpwj6"]
+[ext_resource type="PackedScene" uid="uid://cb442uo327cvw" path="res://scenes/Treasure.tscn" id="7_ibugp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l37oo"]
 texture = ExtResource("1_j2425")
@@ -536,7 +537,7 @@ sources/0 = SubResource("TileSetAtlasSource_l37oo")
 sources/1 = SubResource("TileSetAtlasSource_qpwj6")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ibugp"]
-size = Vector2(81.5, 91.25)
+size = Vector2(97.5, 91.25)
 
 [sub_resource type="Gradient" id="Gradient_fiq81"]
 offsets = PackedFloat32Array(0.22, 1)
@@ -599,7 +600,7 @@ tile_map_data = PackedByteArray("AADt//L/AAAVAAMAAADu//L/AAAUAAMAAADv//L/AAAUAAQ
 tile_set = SubResource("TileSet_ra442")
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(370, 368)
+position = Vector2(371, 382)
 
 [node name="ToLevel1" type="Area2D" parent="."]
 position = Vector2(982, 369)
@@ -608,7 +609,7 @@ script = ExtResource("5_qpwj6")
 destination_room_path = "uid://dgtyu7lbpu1or"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ToLevel1"]
-position = Vector2(-697.75, -11.625)
+position = Vector2(-698, -13)
 shape = SubResource("RectangleShape2D_ibugp")
 
 [node name="ToLevel3" type="Area2D" parent="."]
@@ -633,26 +634,29 @@ rotation = -1.57079
 shape = SubResource("RectangleShape2D_ibugp")
 
 [node name="DoorShadow" type="TextureRect" parent="."]
+z_index = 10
 offset_left = 507.0
 offset_top = 126.0
-offset_right = 610.0
+offset_right = 618.0
 offset_bottom = 190.0
 rotation = -3.14159
 texture = SubResource("GradientTexture2D_l37oo")
 
 [node name="DoorShadow2" type="TextureRect" parent="."]
+z_index = 10
 offset_left = 698.0
 offset_top = 99.0
-offset_right = 801.0
+offset_right = 811.0
 offset_bottom = 163.0
 rotation = -3.14159
 texture = SubResource("GradientTexture2D_l37oo")
 
 [node name="DoorShadow3" type="TextureRect" parent="."]
+z_index = 10
 offset_left = 334.0
-offset_top = 317.0
-offset_right = 437.0
-offset_bottom = 381.0
+offset_top = 310.0
+offset_right = 444.0
+offset_bottom = 374.0
 rotation = -4.71238
 texture = SubResource("GradientTexture2D_l37oo")
 
@@ -693,3 +697,6 @@ texture = ExtResource("6_qpwj6")
 position = Vector2(646, 214)
 scale = Vector2(0.103516, 0.103516)
 texture = ExtResource("6_qpwj6")
+
+[node name="Treasure" parent="." instance=ExtResource("7_ibugp")]
+position = Vector2(367, 264)

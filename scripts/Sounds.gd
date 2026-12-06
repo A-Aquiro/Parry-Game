@@ -2,7 +2,8 @@ extends Node
 var active_sounds: Array = []
 
 var sfx_library: Dictionary = {
-	"slash": preload("res://sounds/slash.ogg")
+	"slash": preload("res://sounds/slash.ogg"),
+	"open_chest": preload("res://sounds/open_chest.ogg")
 }
 
 var music_player: AudioStreamPlayer

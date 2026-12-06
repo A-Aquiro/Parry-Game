@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=4 uid="uid://26sps85ataff"]
+[gd_scene load_steps=13 format=4 uid="uid://26sps85ataff"]
 
 [ext_resource type="Texture2D" uid="uid://p0km7oktod0w" path="res://sprites/background/mainspritesheet.png" id="1_44gv1"]
 [ext_resource type="PackedScene" uid="uid://cnav6qfhs5qju" path="res://scenes/levels/caveParallax.tscn" id="1_fmg3e"]
 [ext_resource type="Texture2D" uid="uid://bhpu0qk4g5v8k" path="res://sprites/background/housing.png" id="2_0ljxa"]
 [ext_resource type="Script" uid="uid://4msgah6qqk1e" path="res://scripts/Doorway.gd" id="4_fmg3e"]
 [ext_resource type="Texture2D" uid="uid://cyvxjpisskgxd" path="res://sprites/light.png" id="5_fmg3e"]
+[ext_resource type="PackedScene" uid="uid://cb442uo327cvw" path="res://scenes/Treasure.tscn" id="6_ftfob"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0qepi"]
 texture = ExtResource("1_44gv1")
@@ -537,6 +538,14 @@ sources/1 = SubResource("TileSetAtlasSource_fmg3e")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkk1g"]
 size = Vector2(81.875, 36.25)
 
+[sub_resource type="Gradient" id="Gradient_ogj6a"]
+offsets = PackedFloat32Array(0.22, 1)
+colors = PackedColorArray(0.0235294, 0.0588235, 0.164706, 1, 0.0235294, 0.0588235, 0.164706, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ftfob"]
+gradient = SubResource("Gradient_ogj6a")
+fill_from = Vector2(1, 0.762195)
+
 [node name="Node2D" type="Node2D"]
 
 [node name="ParallaxLayer" parent="." instance=ExtResource("1_fmg3e")]
@@ -611,3 +620,15 @@ texture = ExtResource("5_fmg3e")
 position = Vector2(705, 56)
 scale = Vector2(0.103516, 0.103516)
 texture = ExtResource("5_fmg3e")
+
+[node name="Treasure" parent="." instance=ExtResource("6_ftfob")]
+position = Vector2(1555, 222)
+coins = 25
+
+[node name="DoorShadow" type="TextureRect" parent="."]
+z_index = 10
+offset_left = 724.0
+offset_top = 324.0
+offset_right = 827.0
+offset_bottom = 388.0
+texture = SubResource("GradientTexture2D_ftfob")

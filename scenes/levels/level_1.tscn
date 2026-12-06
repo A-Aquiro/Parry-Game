@@ -402,6 +402,7 @@ texture = ExtResource("5_6761a")
 position = Vector2(421, 392)
 
 [node name="DoorShadow" type="TextureRect" parent="."]
+z_index = 10
 offset_left = 958.0
 offset_top = 413.0
 offset_right = 1061.0
@@ -411,4 +412,3 @@ texture = SubResource("GradientTexture2D_sk5k4")
 
 [node name="Treasure" parent="." instance=ExtResource("7_oc4kc")]
 position = Vector2(899, 280)
-coins = 20

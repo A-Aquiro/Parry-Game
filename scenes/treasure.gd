@@ -14,3 +14,4 @@ func _on_body_entered(body: Node2D) -> void:
 		animations.play("open")
 		body.coins += coins
 		can_open = false
+		Sounds.play_SFX("open_chest", 0.2)

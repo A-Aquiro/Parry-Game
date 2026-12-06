@@ -15,7 +15,6 @@ const JUMP_VELOCITY = -350.0
 @onready var sword_anim := $Sword/SwordAnimations
 @onready var player_sword := $Sword
 
-
 var current_state = player_states.MOVE
 enum player_states {MOVE, PREATTACK, ATTACKING, TRANSITION, DEAD}
 
@@ -48,8 +47,12 @@ func _ready():
 	sword_anim.hide()
 
 func _physics_process(delta: float) -> void:
+	
+	if not is_on_floor():
+		velocity += get_gravity() * delta;
+	
 	if current_state == player_states.TRANSITION:
-			return
+		return
 		
 	if current_state == player_states.DEAD:
 		velocity = Vector2.ZERO
@@ -65,8 +68,7 @@ func _physics_process(delta: float) -> void:
 		follow_slash(delta)
 		return
 	
-	if not is_on_floor():
-		velocity += get_gravity() * delta;
+	
 		
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():

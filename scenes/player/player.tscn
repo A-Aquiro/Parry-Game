@@ -286,7 +286,7 @@ texture_filter = 1
 position = Vector2(-1.5, -2.5)
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_g2els")
-animation = &"death"
+animation = &"walk"
 
 [node name="Collisions" type="CollisionShape2D" parent="."]
 position = Vector2(-1.66664, 1.25)

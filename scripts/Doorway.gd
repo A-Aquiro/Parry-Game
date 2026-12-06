@@ -13,13 +13,18 @@ func _on_body_entered(body):
 	print("go to next room")
 	
 	if body.is_in_group("player"):
-		body.current_state = body.player_states.TRANSITION
-		body.player_anim.play("idle")
+		body.player_anim.play("walk")
 		
-		var main = get_tree().get_first_node_in_group("rooms")
-		main.call("change_room", load(destination_room_path), spawn_path, true)
-		
-
-func _process(delta: float) -> void:
-	
-	pass
+		if body.is_on_floor():
+			var tween = create_tween()
+			
+			if body.facing_direction == Vector2.RIGHT:
+				tween.tween_property(body, "global_position", body.global_position + Vector2(25, 0), 0.2)
+			else:
+				tween.tween_property(body, "global_position", body.global_position + Vector2(-25, 0), 0.2)
+			
+			var main = get_tree().get_first_node_in_group("rooms")
+			main.call("change_room", load(destination_room_path), spawn_path, true)
+			body.player_anim.play("idle")
+		else:
+			body.player_anim.play("jump")
