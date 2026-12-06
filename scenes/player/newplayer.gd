@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 175.0
-const JUMP_VELOCITY = -450.0
+const JUMP_VELOCITY = -350.0
 
 # player stats
 @export var max_health_points := 20

@@ -1,10 +1,10 @@
 extends CharacterBody2D
-class_name Enemy
 
 enum State{ ATTACKING, PARRIED, RESETTING, STUNNED, DEAD}
 
 const SPEED = 300.0
 
+@export var movement_speed: float = 50.0
 @export var enemy_name := "goblin"
 @export var health := 10;
 @export var attack_damage := 10;
@@ -56,7 +56,16 @@ func _physics_process(delta: float) -> void:
 		if sprite_animation.flip_h != should_flip:
 			sprite_animation.flip_h = should_flip
 			update_sword_position()
-	move_and_slide();
+			
+	move_and_slide()
+	
+	var direction = sign(player.global_position.x - global_position.x)
+	
+	if state == State.ATTACKING:
+		velocity.x = direction * movement_speed
+		
+	else:
+		velocity.x = 0
 	
 
 func start_attack_sequence():
@@ -89,6 +98,7 @@ func run_attack_loop(id: int):
 		
 		enemy_sword.monitoring = false
 		sprite_animation.play("idle")
+		state = State.RESETTING
 		
 		await get_tree().create_timer(recovery_duration).timeout
 		

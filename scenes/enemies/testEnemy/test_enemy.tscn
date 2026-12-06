@@ -1,10 +1,13 @@
-[gd_scene load_steps=34 format=3 uid="uid://ik6ygup3up0g"]
+[gd_scene load_steps=35 format=3 uid="uid://ik6ygup3up0g"]
 
-[ext_resource type="Script" uid="uid://dlx0ealj4wyv2" path="res://scenes/enemies/enemy.gd" id="1_fgult"]
+[ext_resource type="Script" uid="uid://c6bqvyqrckw7n" path="res://scenes/enemies/testEnemy/newenemy.gd" id="1_n02li"]
 [ext_resource type="Texture2D" uid="uid://btmrhrkspkncy" path="res://sprites/enemy/temp/Orc_Attack01.png" id="2_gby4n"]
 [ext_resource type="Texture2D" uid="uid://cj8d2qjreef6s" path="res://sprites/enemy/temp/Orc_Idle.png" id="2_h4ad6"]
 [ext_resource type="Texture2D" uid="uid://tkioyvfdbesb" path="res://sprites/enemy/temp/Orc_Attack02.png" id="4_pfxa0"]
 [ext_resource type="Texture2D" uid="uid://34fel5vms5gl" path="res://sprites/enemy/temp/Orc_Hurt.png" id="5_n02li"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n02li"]
+size = Vector2(686, 302)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gbdtk"]
 atlas = ExtResource("2_gby4n")
@@ -298,7 +301,13 @@ _data = {
 [node name="testEnemy" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 3
-script = ExtResource("1_fgult")
+script = ExtResource("1_n02li")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="FOV" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-4, -112)
+shape = SubResource("RectangleShape2D_n02li")
 
 [node name="EnemyAnimations" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -331,3 +340,5 @@ libraries = {
 &"": SubResource("AnimationLibrary_q6h5u")
 }
 blend_times = [&"attack", &"attack", 3.0]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_FOV_entered"]
