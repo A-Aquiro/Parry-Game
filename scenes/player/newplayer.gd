@@ -19,6 +19,7 @@ const JUMP_VELOCITY = -350.0
 var current_state = player_states.MOVE
 enum player_states {MOVE, PREATTACK, ATTACKING, TRANSITION, DEAD}
 
+var coins := 0
 var health_points := 20;
 var spawn : Vector2
 var knockback_time := 0.0
