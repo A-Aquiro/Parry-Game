@@ -48,4 +48,6 @@ limit_left = -10000
 limit_top = -10000
 limit_right = 100000
 limit_bottom = 10000
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
 editor_draw_limits = true

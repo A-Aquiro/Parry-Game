@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const SPEED = 175.0
-const JUMP_VELOCITY = -350.0
+const JUMP_VELOCITY = -450.0
 
 # player stats
 @export var max_health_points := 20
@@ -14,6 +14,7 @@ const JUMP_VELOCITY = -350.0
 @onready var player_anim := $PlayerAnimations
 @onready var sword_anim := $Sword/SwordAnimations
 @onready var player_sword := $Sword
+@onready var camera := $Camera2D
 
 var current_state = player_states.MOVE
 enum player_states {MOVE, PREATTACK, ATTACKING, TRANSITION, DEAD}
@@ -67,12 +68,12 @@ func _physics_process(delta: float) -> void:
 	if current_state == player_states.ATTACKING:
 		follow_slash(delta)
 		return
-	
-	
 		
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY;
+		velocity.y = JUMP_VELOCITY
+	elif Input.is_action_just_released("jump") and velocity.y < 0:
+		velocity.y *= 0.45
 		
 	if knockback_time > 0:
 		knockback_time -= delta
@@ -130,6 +131,7 @@ func set_current_attack(direction: String, stroke: PackedVector2Array) -> void:
 	slash_targets.clear()
 	velocity = Vector2.ZERO
 	current_state = player_states.ATTACKING
+	
 	if direction == "left":
 		facing_direction = Vector2.LEFT
 	elif direction == "right":
