@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=4 uid="uid://civemgpa43qmm"]
+[gd_scene load_steps=13 format=4 uid="uid://civemgpa43qmm"]
 
 [ext_resource type="Texture2D" uid="uid://p0km7oktod0w" path="res://sprites/background/mainspritesheet.png" id="1_vmkp1"]
 [ext_resource type="Texture2D" uid="uid://bhpu0qk4g5v8k" path="res://sprites/background/housing.png" id="2_w6h2s"]
 [ext_resource type="Script" uid="uid://4msgah6qqk1e" path="res://scripts/Doorway.gd" id="3_ogj6a"]
+[ext_resource type="Script" uid="uid://uphbhu8pdxkv" path="res://scripts/spikes.gd" id="3_rej77"]
 [ext_resource type="PackedScene" uid="uid://cnav6qfhs5qju" path="res://scenes/levels/caveParallax.tscn" id="4_ogj6a"]
 [ext_resource type="Texture2D" uid="uid://cyvxjpisskgxd" path="res://sprites/light.png" id="5_anwe6"]
 
@@ -246,14 +247,21 @@ texture = ExtResource("1_vmkp1")
 18:9/0 = 0
 18:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 20:3/0 = 0
+20:3/0/custom_data_0 = true
 21:3/0 = 0
+21:3/0/custom_data_0 = true
 22:3/0 = 0
+22:3/0/custom_data_0 = true
 23:3/0 = 0
+23:3/0/custom_data_0 = true
 20:4/0 = 0
+20:4/0/custom_data_0 = true
 21:4/0 = 0
 21:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 22:4/0 = 0
+22:4/0/custom_data_0 = true
 23:4/0 = 0
+23:4/0/custom_data_0 = true
 21:6/0 = 0
 21:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.23746, -8, 8, -8, 8, -3.23746, -3.0576, -2.51802)
 21:7/0 = 0
@@ -530,6 +538,8 @@ texture = ExtResource("2_w6h2s")
 
 [sub_resource type="TileSet" id="TileSet_rej77"]
 physics_layer_0/collision_layer = 2
+custom_data_layer_0/name = "spikes"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_ogj6a")
 sources/1 = SubResource("TileSetAtlasSource_anwe6")
 
@@ -556,8 +566,9 @@ layer_0/tile_data = PackedInt32Array(-917521, 196608, 7, -851985, 196608, 8, -91
 z_index = 2
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AADg//H/AAAWAAMAAADg//L/AAAWAAQAAADy//H/AAAXAAMAAADy//L/AAAXAAQAAADt/+r/AAAaAAAAAADt/+v/AAAaAAEAAADu/+r/AAAbAAAAAADu/+v/AAAbAAEAAADu/+z/AAAbAAIAAADv/+r/AAAcAAAAAADv/+v/AAAcAAEAAADv/+z/AAAcAAIAAADf/+v/AAAaAAAAABDe/+v/AAAbAAAAABDd/+v/AAAcAAAAABDf/+z/AAAaAAEAABDe/+z/AAAbAAEAABDd/+z/AAAcAAEAABDe/+3/AAAbAAIAABDd/+3/AAAcAAIAABD4/+v/AAAVAAAAAAD4/+z/AAAVAAEAAAD4/+3/AAAVAAIAAADj/+v/AAAVAAAAAADj/+z/AAAVAAEAAADj/+3/AAAVAAIAAADq/+r/AAAWAAAAAADq/+v/AAAWAAEAAADq/+z/AAAWAAIAAAD0/+r/AAAWAAAAAAD0/+v/AAAWAAEAAAD0/+z/AAAWAAIAAAD1/+v/AAAXAAAAAAD1/+z/AAAXAAEAAADq//H/AAAHAAAAAADe//H/AAAVAAAAAADe//L/AAAVAAEAAADe//P/AAAVAAIAAADv//H/AAAUAAAAAADv//L/AAAUAAEAAADm//D/AAAJAAAAAADd//D/AAAIAAAAAADv//D/AAAKAAAAAAD8/+v/AAAdAAAAAAD8/+z/AAAdAAEAAAD9/+v/AAAeAAAAAAD9/+z/AAAeAAEAAADr/+r/AAAeAAIAAADh/+v/AAAeAAIAAAD7/+v/AAAaAAAAAAD7/+z/AAAaAAEAAADo/+v/AAAMAAAAAADo/+z/AAAMAAEAAADo/+r/AAAOAAAAAAD1//L/AAAVAAMAAAA=")
+tile_map_data = PackedByteArray("AADg//H/AAAWAAMAAADg//L/AAAVAAMAAADy//H/AAAXAAMAAADy//L/AAAVAAMAAADt/+r/AAAaAAAAAADt/+v/AAAaAAEAAADu/+r/AAAbAAAAAADu/+v/AAAbAAEAAADu/+z/AAAbAAIAAADv/+r/AAAcAAAAAADv/+v/AAAcAAEAAADv/+z/AAAcAAIAAADf/+v/AAAaAAAAABDe/+v/AAAbAAAAABDd/+v/AAAcAAAAABDf/+z/AAAaAAEAABDe/+z/AAAbAAEAABDd/+z/AAAcAAEAABDe/+3/AAAbAAIAABDd/+3/AAAcAAIAABD4/+v/AAAVAAAAAAD4/+z/AAAVAAEAAAD4/+3/AAAVAAIAAADj/+v/AAAVAAAAAADj/+z/AAAVAAEAAADj/+3/AAAVAAIAAADq/+r/AAAWAAAAAADq/+v/AAAWAAEAAADq/+z/AAAWAAIAAAD0/+r/AAAWAAAAAAD0/+v/AAAWAAEAAAD0/+z/AAAWAAIAAAD1/+v/AAAXAAAAAAD1/+z/AAAXAAEAAADq//H/AAAHAAAAAADe//H/AAAVAAAAAADe//L/AAAUAAMAAADe//P/AAAVAAIAAADv//H/AAAUAAAAAADv//L/AAAUAAQAAADm//D/AAAJAAAAAADd//D/AAAIAAAAAADv//D/AAAKAAAAAAD8/+v/AAAdAAAAAAD8/+z/AAAdAAEAAAD9/+v/AAAeAAAAAAD9/+z/AAAeAAEAAADr/+r/AAAeAAIAAADh/+v/AAAeAAIAAAD7/+v/AAAaAAAAAAD7/+z/AAAaAAEAAADo/+v/AAAMAAAAAADo/+z/AAAMAAEAAADo/+r/AAAOAAAAAAD1//L/AAAVAAMAAADc//L/AAAUAAQAAADd//L/AAAVAAMAAADf//L/AAAUAAQAAADh//L/AAAVAAMAAADi//L/AAAVAAMAAADj//L/AAAUAAQAAADk//L/AAAVAAMAAADl//L/AAAVAAMAAADm//L/AAAVAAMAAADn//L/AAAUAAMAAADo//L/AAAUAAQAAADp//L/AAAVAAMAAADq//L/AAAVAAMAAADr//L/AAAVAAMAAADs//L/AAAXAAMAAADt//L/AAAVAAMAAADu//L/AAAUAAMAAADw//L/AAAVAAMAAADx//L/AAAUAAMAAADz//L/AAAUAAMAAAD0//L/AAAUAAQAAAA=")
 tile_set = SubResource("TileSet_rej77")
+script = ExtResource("3_rej77")
 
 [node name="Ground" type="TileMapLayer" parent="Ground"]
 z_index = 1
@@ -569,7 +580,7 @@ tile_set = SubResource("TileSet_rej77")
 [node name="BackgroundDecor" type="TileMapLayer" parent="Ground"]
 texture_filter = 1
 use_parent_material = true
-tile_map_data = PackedByteArray("AADc//L/AAAUAAQAAADc//P/AAAVAAQAAADc//T/AAAVAAQAAADc//X/AAAVAAQAAADd//L/AAAVAAMAAADe//L/AAAUAAMAAADf//L/AAAUAAQAAADg//L/AAAVAAMAAADh//L/AAAVAAMAAADi//L/AAAVAAMAAADj//L/AAAUAAQAAADk//L/AAAVAAMAAADl//L/AAAVAAMAAADm//L/AAAVAAMAAADn//L/AAAUAAMAAADo//L/AAAUAAQAAADp//L/AAAVAAMAAADq//L/AAAVAAMAAADr//L/AAAVAAMAAADs//L/AAAXAAMAAADs//P/AAAXAAQAAADt//L/AAAVAAMAAADu//L/AAAUAAMAAADv//L/AAAUAAQAAADw//L/AAAVAAMAAADx//L/AAAUAAMAAADy//L/AAAVAAMAAADz//L/AAAUAAMAAAD0//L/AAAUAAQAAAD1//H/AAALAAMAAAD1//L/AAALAAQAAAD2//H/AAAMAAMAAAD2//L/AAAMAAQAAAD3//H/AAANAAMAAAA=")
+tile_map_data = PackedByteArray("AADc//P/AAAVAAQAAADc//T/AAAVAAQAAADc//X/AAAVAAQAAADe//L/AAAUAAMAAADf//L/AAAUAAQAAADg//L/AAAWAAQAAADh//L/AAAVAAMAAADi//L/AAAVAAMAAADj//L/AAAUAAQAAADk//L/AAAVAAMAAADl//L/AAAVAAMAAADm//L/AAAVAAMAAADn//L/AAAUAAMAAADo//L/AAAUAAQAAADp//L/AAAVAAMAAADq//L/AAAVAAMAAADr//L/AAAVAAMAAADs//L/AAAXAAMAAADs//P/AAAXAAQAAADt//L/AAAVAAMAAADu//L/AAAUAAMAAADv//L/AAAUAAQAAADw//L/AAAVAAMAAADx//L/AAAUAAMAAADy//L/AAAWAAQAAADz//L/AAAUAAMAAAD0//L/AAAUAAQAAAD1//H/AAALAAMAAAD1//L/AAALAAQAAAD2//H/AAAMAAMAAAD2//L/AAAMAAQAAAD3//H/AAANAAMAAADd//L/AAAVAAMAAADc//L/AAAUAAQAAADg//H/AAAWAAMAAADy//H/AAAWAAMAAAA=")
 tile_set = SubResource("TileSet_rej77")
 
 [node name="BackgroundDecor2" type="TileMapLayer" parent="Ground"]

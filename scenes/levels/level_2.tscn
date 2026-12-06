@@ -239,14 +239,21 @@ texture = ExtResource("1_j2425")
 18:9/0 = 0
 18:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 20:3/0 = 0
+20:3/0/custom_data_0 = true
 21:3/0 = 0
+21:3/0/custom_data_0 = true
 22:3/0 = 0
+22:3/0/custom_data_0 = true
 23:3/0 = 0
+23:3/0/custom_data_0 = true
 20:4/0 = 0
+20:4/0/custom_data_0 = true
 21:4/0 = 0
 21:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 22:4/0 = 0
+22:4/0/custom_data_0 = true
 23:4/0 = 0
+23:4/0/custom_data_0 = true
 21:6/0 = 0
 21:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.23746, -8, 8, -8, 8, -3.23746, -3.0576, -2.51802)
 21:7/0 = 0
@@ -523,6 +530,8 @@ texture = ExtResource("2_fiq81")
 
 [sub_resource type="TileSet" id="TileSet_ra442"]
 physics_layer_0/collision_layer = 2
+custom_data_layer_0/name = "spikes"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_l37oo")
 sources/1 = SubResource("TileSetAtlasSource_qpwj6")
 

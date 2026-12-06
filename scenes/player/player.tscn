@@ -1,7 +1,7 @@
 [gd_scene load_steps=38 format=3 uid="uid://bdiypmt5k4jku"]
 
 [ext_resource type="Script" uid="uid://kj6eh4r7x471" path="res://scenes/player/newplayer.gd" id="1_qek5x"]
-[ext_resource type="Texture2D" uid="uid://dm77nhojyay58" path="res://scenes/player/playerdied.png" id="2_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://dm77nhojyay58" path="res://sprites/player/playerdied.png" id="2_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://cmgtbdmgrc40p" path="res://sprites/player/16x32 Idle.png" id="2_qek5x"]
 [ext_resource type="Texture2D" uid="uid://w5wqew8rt52e" path="res://sprites/player/16x32 Walk.png" id="4_qek5x"]
 [ext_resource type="Texture2D" uid="uid://x7uejonigthv" path="res://sprites/player/sword/swordspritesheet.png" id="6_75vfm"]

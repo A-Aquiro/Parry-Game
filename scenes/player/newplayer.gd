@@ -44,7 +44,6 @@ func _ready():
 	sword_offset = player_sword.position
 	add_to_group("player")
 	player_sword.monitoring = true
-	spawn = global_position
 	sword_anim.hide()
 
 func _physics_process(delta: float) -> void:
@@ -57,6 +56,7 @@ func _physics_process(delta: float) -> void:
 		health_points = max_health_points
 		air_slash_used = false
 		facing_direction = Vector2.RIGHT
+		player_anim.play("idle")
 		global_position = spawn
 		return
 	

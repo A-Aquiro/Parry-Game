@@ -22,6 +22,7 @@ func _ready() -> void:
 	current_room = starting_room.instantiate()
 	room_container.add_child(current_room)
 	player.global_position = current_room.get_node_or_null(spawn_path).global_position
+	player.spawn = current_room.get_node_or_null(spawn_path).global_position
 
 func change_room(room: PackedScene, spawn_path: NodePath, animate_camera:=true):
 	if is_changing_room || room == null:
@@ -34,7 +35,9 @@ func change_room(room: PackedScene, spawn_path: NodePath, animate_camera:=true):
 	room_container.add_child(new_room)
 	
 	var spawn = new_room.get_node_or_null(spawn_path);
-	player.global_position = spawn.global_position
+	player.spawn = spawn.global_position
+	player.global_position = player.spawn
+	
 	
 	var old_room = current_room
 	current_room = new_room

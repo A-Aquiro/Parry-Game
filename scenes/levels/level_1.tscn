@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=4 uid="uid://dgtyu7lbpu1or"]
 
 [ext_resource type="PackedScene" uid="uid://cnav6qfhs5qju" path="res://scenes/levels/caveParallax.tscn" id="1_oc4kc"]
-[ext_resource type="Script" uid="uid://uphbhu8pdxkv" path="res://scenes/levels/spikes.gd" id="3_sk5k4"]
+[ext_resource type="Script" uid="uid://uphbhu8pdxkv" path="res://scripts/spikes.gd" id="3_sk5k4"]
 [ext_resource type="Script" uid="uid://4msgah6qqk1e" path="res://scripts/Doorway.gd" id="4_6761a"]
 [ext_resource type="PackedScene" uid="uid://ik6ygup3up0g" path="res://scenes/enemies/testEnemy/test_enemy.tscn" id="4_sk5k4"]
 [ext_resource type="Texture2D" uid="uid://p0km7oktod0w" path="res://sprites/background/mainspritesheet.png" id="4_x42e6"]
