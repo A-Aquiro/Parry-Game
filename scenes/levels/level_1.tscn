@@ -363,7 +363,7 @@ position = Vector2(5, -1)
 shape = SubResource("RectangleShape2D_nsrm0")
 
 [node name="testEnemy" parent="." instance=ExtResource("4_sk5k4")]
-position = Vector2(492, 385)
+position = Vector2(628, 403)
 scale = Vector2(0.2, 0.2)
 
 [node name="testEnemy2" parent="." instance=ExtResource("4_sk5k4")]
